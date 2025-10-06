@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navbar Mejorada -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-project-diagram me-2"></i>ProyectManager
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="/">Inicio</a>
+                <a class="nav-link" href="/proyectos">Proyectos</a>
+                <a class="nav-link" href="/colaboradores">Colaboradores</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="fade-in-up">Sistema de Gestión de Proyectos</h1>
+                    <p class="lead fade-in-up">Administra tus proyectos y colaboradores de manera eficiente y profesional</p>
+                    <div class="mt-4 fade-in-up">
+                        <a href="#features" class="btn btn-light btn-lg me-3">
+                            <i class="fas fa-rocket me-2"></i>Comenzar
+                        </a>
+                        <a href="#stats" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-chart-bar me-2"></i>Estadísticas
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="feature-card fade-in-up">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-tasks fa-3x text-primary mb-3"></i>
+                            <h3 class="card-title">Gestión de Proyectos</h3>
+                        </div>
+                        <p class="card-text">
+                            Crea, edita y organiza todos tus proyectos en un solo lugar. 
+                            Asigna colaboradores, establece fechas y realiza seguimiento 
+                            del progreso de manera visual e intuitiva.
+                        </p>
+                        <ul class="list-unstyled mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i>Creación ilimitada de proyectos</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Seguimiento de progreso</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Asignación de colaboradores</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Gestión de fechas y plazos</li>
+                        </ul>
+                        <div class="text-center">
+                            <a href="/proyectos" class="btn btn-primary me-2">
+                                <i class="fas fa-eye me-2"></i>Ver Proyectos
+                            </a>
+                            <a href="/proyectos/nuevo" class="btn btn-outline-primary">
+                                <i class="fas fa-plus me-2"></i>Nuevo Proyecto
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="feature-card fade-in-up">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h3 class="card-title">Gestión de Colaboradores</h3>
+                        </div>
+                        <p class="card-text">
+                            Administra tu equipo de trabajo eficientemente. 
+                            Agrega colaboradores, asigna roles específicos 
+                            y visualiza su participación en diferentes proyectos.
+                        </p>
+                        <ul class="list-unstyled mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i>Registro completo de colaboradores</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Asignación de roles y responsabilidades</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Gestión de contactos e información</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Visualización de participación</li>
+                        </ul>
+                        <div class="text-center">
+                            <a href="/colaboradores" class="btn btn-primary me-2">
+                                <i class="fas fa-eye me-2"></i>Ver Colaboradores
+                            </a>
+                            <a href="/colaboradores/nuevo" class="btn btn-outline-primary">
+                                <i class="fas fa-user-plus me-2"></i>Nuevo Colaborador
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-card">
+                        <span class="stat-number" id="projectsCount">0</span>
+                        <div class="stat-label">Proyectos Activos</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-card">
+                        <span class="stat-number" id="collaboratorsCount">0</span>
+                        <div class="stat-label">Colaboradores</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-card">
+                        <span class="stat-number" id="completedCount">0</span>
+                        <div class="stat-label">Proyectos Completados</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-card">
+                        <span class="stat-number" id="activeCount">0</span>
+                        <div class="stat-label">Proyectos en Progreso</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Mejorado -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h5><i class="fas fa-project-diagram me-2"></i>ProyectManager</h5>
+                    <p>Sistema CRUD profesional para la gestión eficiente de proyectos y equipos de trabajo.</p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <p>&copy; 2025Sistema CRUD de Proyectos. Todos los derechos reservados.</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-light me-3"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-twitter fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animación de contadores
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 20);
+        }
+
+        // Simular datos (en un caso real, estos vendrían de una API)
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                animateCounter(document.getElementById('projectsCount'), 12);
+                animateCounter(document.getElementById('collaboratorsCount'), 8);
+                animateCounter(document.getElementById('completedCount'), 5);
+                animateCounter(document.getElementById('activeCount'), 7);
+            }, 1000);
+        });
+
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

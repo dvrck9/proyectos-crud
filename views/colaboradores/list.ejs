@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Gestión de Proyectos</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="/">Inicio</a>
+                <a class="nav-link" href="/proyectos">Proyectos</a>
+                <a class="nav-link active" href="/colaboradores">Colaboradores</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><%= title %></h1>
+            <a href="/colaboradores/nuevo" class="btn btn-primary">Nuevo Colaborador</a>
+        </div>
+        
+        <div class="row">
+            <% if (colaboradores.length > 0) { %>
+                <% colaboradores.forEach(colaborador => { %>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <% if (colaborador.imagen) { %>
+                                <img src="/uploads/<%= colaborador.imagen %>" class="card-img-top" alt="<%= colaborador.nombre %>" style="height: 250px; object-fit: cover;">
+                            <% } else { %>
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                                    <span class="text-muted">Sin imagen</span>
+                                </div>
+                            <% } %>
+                            
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title"><%= colaborador.nombre %></h5>
+                                
+                                <% if (colaborador.email) { %>
+                                    <p class="card-text">
+                                        <strong>Email:</strong> <%= colaborador.email %>
+                                    </p>
+                                <% } %>
+                                
+                                <% if (colaborador.telefono) { %>
+                                    <p class="card-text">
+                                        <strong>Teléfono:</strong> <%= colaborador.telefono %>
+                                    </p>
+                                <% } %>
+                                
+                                <% if (colaborador.proyectos) { %>
+                                    <div class="mb-3">
+                                        <strong>Proyectos:</strong> 
+                                        <small class="text-muted"><%= colaborador.proyectos %></small>
+                                    </div>
+                                <% } %>
+                                
+                                <div class="d-flex justify-content-between mt-auto">
+                                    <a href="/colaboradores/<%= colaborador.id_colaborador %>/editar" class="btn btn-sm btn-outline-primary">Editar</a>
+                                    <form action="/colaboradores/<%= colaborador.id_colaborador %>/eliminar" method="POST" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Estás seguro de eliminar este colaborador?')">Eliminar</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <div class="col-12">
+                    <div class="alert alert-info text-center">
+                        <h4>No hay colaboradores registrados</h4>
+                        <p>Comienza agregando tu primer colaborador</p>
+                        <a href="/colaboradores/nuevo" class="btn btn-primary">Agregar Colaborador</a>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
